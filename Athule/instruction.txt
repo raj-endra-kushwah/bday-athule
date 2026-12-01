@@ -1,0 +1,56 @@
+BROWNIE — CHAPTER 20
+Birthday website files and important code parts
+
+FILES
+- index.html: page structure, birthday copy, image locations, accessibility labels, letter, gallery, and wish button.
+- style.css: colors, typography, responsive layout, 3D card presentation, transitions, and reduced-motion support.
+- script.js: scroll reveals, pointer-based 3D tilt, letter toggle, decorative sparkles, wish-button confetti, the 20-reason constellation, the optional Web Audio playlist, and the time-capsule unlock.
+- assets/: local photos copied from the supplied Yashi folder. The page does not depend on the original Downloads folder after copying.
+
+IMPORTANT HTML SECTIONS
+- #top / .hero: birthday greeting, 3D-flipping portrait, and a revealed note on the back of the photo.
+- #little-things: four personality cards for charming, supportive, smart, and brilliant.
+- #reasons: a 20-star constellation. Each tap reveals a birthday compliment and lights the next star.
+- .gallery-section: responsive photo gallery with descriptive alt text.
+- #letter: a hidden birthday note revealed by the “Open your letter” button.
+- #balloon-archery: a responsive archery mini-game that shows five colorful balloons as soon as the page loads. Press Start the game to animate the targets; pointer/touch controls aim and fire, while keyboard arrows aim and Enter/Space shoot.
+- .finale: wish button, confetti, and a medium-speed floating KitKat bar Brownie can catch to reveal one more birthday surprise; close the note with the heart button for a heart burst.
+- #time-capsule: a sealed birthday note that unlocks after all 20 reasons are revealed, all five balloons are popped, and the KitKat is caught. The checklist shows progress; the note opens in an accessible overlay.
+- .soundtrack-player: a small optional birthday playlist with three original chime loops synthesized in the browser. Playback starts only after the user taps Play; the next button cycles through tunes.
+- .teddy-stage: a timed illustrated bear peeks in, walks to the screen center, turns forward, and gently offers a mini teddy from its paw. After acceptance, it slowly returns to the corner. Tap the resting bear to make it shy and disappear briefly; it then peeks back in.
+- .barbie-stage: a 3D-styled illustrated doll slowly emerges from the portrait, pauses beside it, and reaches toward the card to turn it. The bouquet bursts while the portrait is still turning; petals, hearts, and sparkles then spread across the viewport.
+
+IMPORTANT CSS PARTS
+- :root contains the reusable palette and font variables.
+- .hero, .traits-grid, .gallery-grid, and .letter-section define the main layouts.
+- [data-tilt] cards use transform-style and transitions for depth; JavaScript adds pointer-responsive rotation on desktop.
+- .portrait-flipper rotates between the portrait and its message; .flying-kitkat glides between viewport positions after a wish and pauses while pressed so it can be caught.
+- .caught-overlay displays the final note when the moving KitKat is caught.
+- .reason-panel and .reason-star style the 20-star constellation; each revealed compliment lights a star.
+- .time-capsule-card, .capsule-checklist, and .capsule-overlay style the locked checklist, unlock state, and final note.
+- .soundtrack-player styles the optional floating music controls without covering the teddy at the opposite corner.
+- The @media rules adapt the design for tablet and phone widths.
+- prefers-reduced-motion disables most movement for visitors who request reduced animation.
+
+IMPORTANT JAVASCRIPT PARTS
+- IntersectionObserver adds .visible to .reveal items as they enter view.
+- The [data-tilt] pointer handlers rotate cards slightly in 3D on devices with a mouse or trackpad.
+- The #flip-photo button turns the hero photo over to show the short hidden message.
+- The letter button toggles .is-open and updates aria-expanded / aria-hidden for screen readers.
+- The sparkle loop creates small decorative marks in the background.
+- The wish button runs celebrate() once, adds confetti, and sends a moving KitKat into the viewport. Click or tap the candy bar to catch it and open the final note.
+- The teddy scene starts shortly after the page loads; startTeddyVisit() coordinates the peek, center walk, and turn, while deliverTeddy() presents the small bear in the teddy's paw.
+- The photo flip runs runBarbieBouquet(); its timed stages handle the doll's slow 3D emergence, pause, push, bouquet burst, and exit. The portrait rotates during the push, and launchBirthdayBloom() starts the flower and sparkle burst at the photo and animates it across the viewport.
+- startBalloonArchery() resets the archery game, sends five balloon targets moving across the playfield, and updates the score. animateBalloonArchery() advances target and arrow positions and detects hits.
+- Each .hunt-balloon-target is a small SVG balloon with a distinct color and a pop animation when an arrow hits.
+- birthdayReasons stores the 20 compliments. The reason button reveals them sequentially and updates the constellation.
+- updateTimeCapsule() checks completion of the compliments, balloon game, and KitKat catch, then unlocks the note.
+- birthdayTunes and the soundtrack handlers play three gentle, original melodies with Web Audio after a user action; no audio files or autoplay are used.
+
+CUSTOMIZATION
+- Change the birthday message or letter directly in index.html.
+- Swap images by replacing files in assets/ and updating the matching src values in index.html.
+- Adjust colors in the :root variables near the top of style.css.
+- Google Fonts are used when online; system serif and sans-serif fallbacks are included.
+- Personalize the 20 messages in the birthdayReasons array in script.js. The birthdayTunes array holds the three tune names and note frequencies.
+- Open index.html in a modern browser. No build step or server is required.
